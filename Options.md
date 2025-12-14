@@ -1,5 +1,3 @@
-# Options
-
 NpcAPI uses `NpcOption<T, S>` to configure behavior/appearance.
 
 ## Setting options
