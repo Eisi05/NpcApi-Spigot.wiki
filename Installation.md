@@ -1,5 +1,3 @@
-# Installation
-
 NpcAPI can be used in 2 common ways:
 
 ## 1) As a server plugin dependency (compileOnly/provided)
