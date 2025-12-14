@@ -1,5 +1,3 @@
-# NPC Basics
-
 ## Creating an NPC
 
 Common constructors:
