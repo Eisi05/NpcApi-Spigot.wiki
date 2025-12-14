@@ -12,7 +12,7 @@ This wiki documents how to use **NpcAPI** in your own Spigot plugin.
 
 ## Pages
 
-- [Installation](Installation.md)
+- [Installation](Installation)
 - [Quickstart](Quickstart.md)
 - [NPC Basics](NPC-Basics.md)
 - [Options](Options.md)
