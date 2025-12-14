@@ -18,6 +18,6 @@ This wiki documents how to use **NpcAPI** in your own Spigot plugin.
 - [Options](Options)
 - [Skins](Skins)
 - [Events](Events)
-- [Pathfinding & Walking](Pathfinding & Walking)
-- [Persistence & Loading](Persistence & Loading)
+- [Pathfinding & Walking](Pathfinding-&-Walking)
+- [Persistence & Loading](Persistence-&-Loading)
 - [Troubleshooting](Troubleshooting)
