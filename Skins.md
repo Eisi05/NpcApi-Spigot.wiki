@@ -47,7 +47,7 @@ NpcAPI has placeholder update logic (it checks if the `PlaceholderAPI` plugin is
 If you want per-viewer dynamic skins, you can use a dynamic `NpcSkin`:
 
 ```java
-npc.setOption(NpcOption.SKIN, NpcSkin.of((viewer, n) -> {
+npc.setOption(NpcOption.SKIN, NpcSkin.of((viewer, npc, input) -> {
   // return a Skin based on viewer + npc
   Skin computed = null;
   return computed != null ? computed : Skin.fromPlayer(viewer);
