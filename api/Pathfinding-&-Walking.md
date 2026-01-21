@@ -48,5 +48,5 @@ npc.walkTo(
 Notes:
 
 - Calling `walkTo(...)` cancels any current walking task.
-- You can check `npc.isWalking()`.
-- You can stop walking via `npc.cancelWalking()`.
+- Walking is tracked per viewer. Use `npc.isWalking(viewer)`.
+- Stop walking via `npc.cancelWalking(viewer)`.

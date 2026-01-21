@@ -1,23 +1,29 @@
-# NpcAPI Wiki
+# NpcPlugin / NpcAPI Wiki
 
-This wiki documents how to use **NpcAPI** in your own Spigot plugin.
+This wiki contains documentation for both:
 
-## What you get
+- NpcPlugin (server/admin usage)
+- NpcAPI (developer usage)
 
-- Create and manage NPCs (`NPC`)
-- Customize NPC appearance/behavior via `NpcOption`
-- React to clicks via `NpcInteractEvent`
-- Persist NPCs to disk via `NPC#save()` and auto-load via `NpcApi` init
-- Let NPCs walk using `PathfindingUtils` + `NPC#walkTo(...)`
+## Plugin documentation
 
-## Pages
+- [Plugin Home](plugin/Home)
+- [Click Actions](plugin/Click-Actions)
+- [Commands](plugin/Commands)
+- [Path System](plugin/Path-System)
 
-- [Installation](Installation)
-- [Quickstart](Quickstart)
-- [NPC Basics](NPC-Basics)
-- [Options](Options)
-- [Skins](Skins)
-- [Events](Events)
-- [Pathfinding & Walking](Pathfinding-&-Walking)
-- [Persistence & Loading](Persistence-&-Loading)
-- [Troubleshooting](Troubleshooting)
+## API documentation
+
+- [API Home](api/Home)
+
+The detailed API pages currently live at the wiki root:
+
+- [Installation](api/Installation)
+- [Quickstart](api/Quickstart)
+- [NPC Basics](api/NPC-Basics)
+- [Options](api/Options)
+- [Skins](api/Skins)
+- [Events](api/Events)
+- [Pathfinding & Walking](api/Pathfinding-&-Walking)
+- [Persistence & Loading](api/Persistence-&-Loading)
+- [Troubleshooting](api/Troubleshooting)

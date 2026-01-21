@@ -32,7 +32,7 @@ npc.showNpcToAllPlayers();
 
 Some options only work on newer server versions.
 
-Internally, each option has a minimum version (`NpcOption#since(...)`). If an option is not compatible, it won’t generate packets.
+Internally, each option can declare a minimum version (`NpcOption#since(Versions)`). If an option is not compatible, it won’t generate packets.
 
 ## Useful options (non-exhaustive)
 
@@ -45,3 +45,4 @@ Internally, each option has a minimum version (`NpcOption#since(...)`). If an op
 - `NpcOption.LATENCY`
 - `NpcOption.HIDE_NAMETAG`
 - `NpcOption.SKIN_PARTS`
+- `NpcOption.ENTITY`

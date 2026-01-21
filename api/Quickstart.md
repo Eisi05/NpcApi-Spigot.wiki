@@ -49,6 +49,6 @@ npc.setClickEvent(event -> {
 
 ## Next steps
 
-- Configure behavior and appearance via [Options](Options.md)
-- Add skins via [Skins](Skins.md)
-- Persist to disk via [Persistence & Loading](Persistence-and-Loading.md)
+- Configure behavior and appearance via [Options](Options)
+- Add skins via [Skins](Skins)
+- Persist to disk via [Persistence & Loading](Persistence-&-Loading)

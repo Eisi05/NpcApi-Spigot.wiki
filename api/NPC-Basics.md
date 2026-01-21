@@ -3,7 +3,7 @@
 Common constructors:
 
 ```java
-NPC npc1 = new NPC(location);
+NPC npc1 = new NPC(location, NpcName.empty());
 NPC npc2 = new NPC(location, NpcName.ofLegacy("&eShop"));
 ```
 

@@ -31,3 +31,8 @@ Common reasons:
 
 - Ensure you call `NpcApi.disable()` in `onDisable()`.
 - If you have multiple plugins shading NpcAPI, avoid classpath conflicts.
+
+## Saving fails with NotSerializableException
+
+- `npc.save()` also serializes the click handler (`NpcClickAction`).
+- Avoid lambdas that capture plugin instances or other non-serializable objects.

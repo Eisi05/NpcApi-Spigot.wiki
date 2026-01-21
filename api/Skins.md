@@ -47,12 +47,19 @@ NpcAPI has placeholder update logic (it checks if the `PlaceholderAPI` plugin is
 If you want per-viewer dynamic skins, you can use a dynamic `NpcSkin`:
 
 ```java
-npc.setOption(NpcOption.SKIN, NpcSkin.of((viewer, npc, input) -> {
-  // return a Skin based on viewer + npc
+npc.setOption(NpcOption.SKIN, NpcSkin.of((viewer, npc, placeholder) -> {
+  // return a Skin based on viewer + npc + placeholder
   Skin computed = null;
-  return computed != null ? computed : Skin.fromPlayer(viewer);
-}, new Skin(null, null, null)));
+  return computed;
+}, "%player_name%", Skin.fromPlayer(player)));
 ```
 
-Note: with the current implementation, if your function returns `null` then the resolved skin is `null` as well.
-If you want a fallback, return it explicitly from the function.
+If your function returns `null`, the `fallback` skin is used.
+
+## PlaceholderAPI helper
+
+If you want PlaceholderAPI-based resolution without writing your own function:
+
+```java
+npc.setOption(NpcOption.SKIN, NpcSkin.ofPlaceholderAPI("%player_name%", Skin.fromPlayer(player)));
+```

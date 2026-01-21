@@ -13,6 +13,10 @@ npc.setClickEvent(event -> {
 });
 ```
 
+Note:
+
+- `NpcClickAction` is `Serializable` and is saved when you call `npc.save()`. Avoid lambdas that capture non-serializable objects.
+
 ### Option B: global listener
 
 ```java
@@ -21,6 +25,19 @@ public void onNpcInteract(NpcInteractEvent event) {
   // event.getPlayer(), event.getNpc(), event.getAction()
 }
 ```
+
+## Showing / hiding events
+
+When an NPC is shown to a player:
+
+- `NpcPreShowEvent` (cancellable)
+  - provides `wasViewer()` to distinguish first show vs refresh
+- `NpcPostShowEvent`
+  - also provides `wasViewer()`
+
+When an NPC is hidden from a player:
+
+- `NpcHideEvent`
 
 ## Walking events
 
