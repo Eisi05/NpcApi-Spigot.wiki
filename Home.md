@@ -7,23 +7,23 @@ This wiki contains documentation for both:
 
 ## Plugin documentation
 
-- [Plugin Home](plugin/Home)
-- [Click Actions](plugin/Click-Actions)
-- [Commands](plugin/Commands)
-- [Path System](plugin/Path-System)
+- [Plugin Home](PLUGIN-Home)
+- [Click Actions](PLUGIN-Click-Actions)
+- [Commands](PLUGIN-Commands)
+- [Path System](PLUGIN-Path-System)
 
 ## API documentation
 
-- [API Home](api/Home)
+- [API Home](API-Home)
 
 The detailed API pages currently live at the wiki root:
 
-- [Installation](api/Installation)
-- [Quickstart](api/Quickstart)
-- [NPC Basics](api/NPC-Basics)
-- [Options](api/Options)
-- [Skins](api/Skins)
-- [Events](api/Events)
-- [Pathfinding & Walking](api/Pathfinding-&-Walking)
-- [Persistence & Loading](api/Persistence-&-Loading)
-- [Troubleshooting](api/Troubleshooting)
+- [Installation](API-Installation)
+- [Quickstart](API-Quickstart)
+- [NPC Basics](API-NPC-Basics)
+- [Options](API-Options)
+- [Skins](API-Skins)
+- [Events](API-Events)
+- [Pathfinding & Walking](API-Pathfinding-&-Walking)
+- [Persistence & Loading](API-Persistence-&-Loading)
+- [Troubleshooting](API-Troubleshooting)

@@ -2,21 +2,21 @@
 
 ### Getting Started
 - [[Home]]
-- [[Quickstart|api/Quickstart]]
-- [[Installation|api/Installation]]
+- [[Quickstart|API-Quickstart]]
+- [[Installation|API-Installation]]
 
 ### Plugin Usage
-- [[Plugin Home|plugin/Home]]
-- [[Commands|plugin/Commands]]
-- [[Click Actions|plugin/Click-Actions]]
-- [[Path System|plugin/Path-System]]
+- [[Plugin Home|PLUGIN-Home]]
+- [[Commands|PLUGIN-Commands]]
+- [[Click Actions|PLUGIN-Click-Actions]]
+- [[Path System|PLUGIN-Path-System]]
 
 ### API Documentation
-- [[API Home|api/Home]]
-- [[NPC Basics|api/NPC-Basics]]
-- [[Options|api/Options]]
-- [[Skins|api/Skins]]
-- [[Events|api/Events]]
-- [[Pathfinding & Walking|api/Pathfinding-&-Walking]]
-- [[Persistence & Loading|api/Persistence-&-Loading]]
-- [[Troubleshooting|api/Troubleshooting]]
+- [[API Home|API-Home]]
+- [[NPC Basics|API-NPC-Basics]]
+- [[Options|API-Options]]
+- [[Skins|API-Skins]]
+- [[Events|API-Events]]
+- [[Pathfinding & Walking|API-Pathfinding-&-Walking]]
+- [[Persistence & Loading|API-Persistence-&-Loading]]
+- [[Troubleshooting|API-Troubleshooting]]

@@ -6,6 +6,6 @@ This section documents how to use **NpcPlugin** on your server (commands, GUI us
 
 ## Pages
 
-- [Click Actions](Click-Actions)
-- [Commands](Commands)
-- [Path System](Path-System)
+- [Click Actions](PLUGIN-Click-Actions)
+- [Commands](PLUGIN-Commands)
+- [Path System](PLUGIN-Path-System)
