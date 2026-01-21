@@ -1,3 +1,5 @@
+[!WARNING] Version 2.0.0-beta is currently not stable, use at your own risk! Last stable version is 1.4.6.
+
 NpcAPI can be used in 2 common ways:
 
 ## 1) As a server plugin dependency (compileOnly/provided)
