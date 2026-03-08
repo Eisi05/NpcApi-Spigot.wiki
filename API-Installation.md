@@ -1,5 +1,5 @@
 > [!WARNING]
-> Version 2.0.1-beta is currently not stable, use at your own risk!
+> Version 2.0.x-beta is currently not stable, use at your own risk!
 > Last stable version is **1.4.6**.
 
 NpcAPI can be used in 2 common ways:
@@ -22,7 +22,7 @@ NpcAPI can be used in 2 common ways:
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi</artifactId>
-  <version>2.0.1-beta</version>
+  <version>2.0.3-beta</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -36,7 +36,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly 'com.github.Eisi05:NpcApi:2.0.1-beta'
+  compileOnly 'com.github.Eisi05:NpcApi:2.0.3-beta'
 }
 ```
 
@@ -68,7 +68,7 @@ You include NpcAPI as a normal dependency and shade/relocate it into your jar.
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi</artifactId>
-  <version>2.0.1-beta</version>
+  <version>2.0.3-beta</version>
 </dependency>
 ```
 
@@ -81,7 +81,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.Eisi05:NpcApi:2.0.1-beta'
+  implementation 'com.github.Eisi05:NpcApi:2.0.3-beta'
 }
 ```
 
