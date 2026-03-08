@@ -46,3 +46,5 @@ Internally, each option can declare a minimum version (`NpcOption#since(Versions
 - `NpcOption.HIDE_NAMETAG`
 - `NpcOption.SKIN_PARTS`
 - `NpcOption.ENTITY`
+- `NpcOption.VISIBILITY`
+- `NpcOption.COLLISION`
