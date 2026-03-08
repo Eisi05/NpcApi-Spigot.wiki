@@ -39,6 +39,10 @@ These variables exist for every click-action execution (they do not require `Set
     - `1` if the current action execution was triggered by a left click, else `0`
 - `$self.sneaking`
     - `1` if the player is sneaking, else `0`
+- `$self.flying`
+    - `1` if the player is sneaking, else `0`
+- `$self.op`
+    - `1` if the player is sneaking, else `0`
 - `$loop.index`
     - Current loop index (only meaningful inside `Loop` actions)
 
