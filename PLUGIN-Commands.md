@@ -11,6 +11,16 @@
 - `/npc reload`
 - `/npc version`
 - `/npc update` (checks for a new plugin version)
+- `/npc cancel <uuid>` (cancels NPC click action)
+- `/npc cancel all` (cancels all NPC click actions)
+- `/npc load <id>` (loads NPC from storage)
+- `/npc load <id> <location>` (loads NPC at specific location)
+- `/npc load <id> <location> <rotation>` (loads NPC at specific location with rotation)
+- `/npc execute <id>` (executes NPC click action on self)
+- `/npc execute <id> <target>` (executes NPC click action on target)
+- `/npc help` (shows help message)
+- `/npc issue` (shows issue tracker link)
+- `/npc wiki` (shows wiki link)
 
 ## Config
 
@@ -49,6 +59,24 @@ Main subcommands:
 - `record start|stop`
 - `test <name> [speed]`
 - `edit <name>`
+
+## Movement
+
+All movement commands are under:
+
+- `/npc movement ...`
+
+Main subcommands:
+
+- `record start [player]` (starts recording movement)
+- `record stop [player] <name> [overwrite]` (stops recording and saves)
+- `record stop <name> [overwrite]` (stops recording and saves for self)
+- `record` (gives recording item)
+- `list [page]` (lists all movement recordings with pagination)
+- `details <name>` (shows detailed information about a recording)
+- `delete <name>` (deletes a movement recording)
+- `play <name> [speed]` (plays a recording on self)
+- `play <name> <target> [speed]` (plays a recording on target)
 
 ## Wait trigger
 
