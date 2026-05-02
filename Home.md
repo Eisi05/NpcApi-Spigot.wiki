@@ -11,6 +11,8 @@ This wiki contains documentation for both:
 - [Click Actions](PLUGIN-Click-Actions)
 - [Commands](PLUGIN-Commands)
 - [Path System](PLUGIN-Path-System)
+- [Goals](PLUGIN-Goals)
+- [Expression Parser](PLUGIN-Expression-Parser)
 
 ## API documentation
 
@@ -24,6 +26,7 @@ The detailed API pages currently live at the wiki root:
 - [Options](API-Options)
 - [Skins](API-Skins)
 - [Events](API-Events)
+- [AI Goals](API-AI-Goals)
 - [Pathfinding & Walking](API-Pathfinding-&-Walking)
 - [Persistence & Loading](API-Persistence-&-Loading)
 - [Troubleshooting](API-Troubleshooting)

@@ -51,4 +51,5 @@ npc.setClickEvent(event -> {
 
 - Configure behavior and appearance via [Options](Options)
 - Add skins via [Skins](Skins)
+- Implement AI behaviors via [AI Goals](API-AI-Goals.md)
 - Persist to disk via [Persistence & Loading](Persistence-&-Loading)
