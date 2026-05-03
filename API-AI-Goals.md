@@ -58,6 +58,14 @@ public class MyCustomGoal extends Goal {
         // Default is false (goals cannot be interrupted)
         return true;
     }
+    
+    @Override
+    protected boolean canBeRemovedNow(@NotNull NPC npc) {
+        // Check if this goal can be removed immediately without being queued
+        // Default implementation returns !canContinue(npc)
+        // Override this for goals that need special removal logic
+        return !canContinue(npc);
+    }
 }
 ```
 
@@ -303,18 +311,38 @@ The goal system includes a queue-based removal mechanism to prevent NPCs from en
 
 ### How It Works
 
-1. **Immediate Removal**: If a goal is not currently running, it's removed immediately
-2. **Queued Removal**: If a goal is running, it's added to a removal queue
-3. **Natural Completion**: The goal continues running until it naturally finishes
-4. **Automatic Removal**: Once the goal can't continue, it's removed from the goal list
-5. **New Selection**: The system then selects a new goal
+1. **Removal Check**: When `removeGoal()` is called, the system checks `canBeRemovedNow()`
+2. **Immediate Removal**: If `canBeRemovedNow()` returns true, the goal is removed immediately
+3. **Queued Removal**: If `canBeRemovedNow()` returns false, the goal is added to a removal queue
+4. **Continued Execution**: The goal continues running until it can be safely removed
+5. **Automatic Removal**: Once `canBeRemovedNow()` returns true or the goal naturally finishes, it's removed
+6. **New Selection**: The system then selects a new goal
+
+### The canBeRemovedNow() Method
+
+The `canBeRemovedNow(@NotNull NPC npc)` method determines if a goal can be removed immediately:
+
+```java
+@Override
+protected boolean canBeRemovedNow(@NotNull NPC npc) {
+    // Default implementation - can be removed if goal can't continue
+    return !canContinue(npc);
+}
+```
+
+#### Built-in Goal Behavior
+
+- **AttackEntityGoal**: Cannot be removed if NPC is floating during movement
+- **WalkToLocationGoal**: Cannot be removed if NPC is floating while walking
+- **FollowEntityGoal**: Cannot be removed if NPC is floating during movement
+- **Other goals**: Use default behavior (can be removed when can't continue)
 
 ### Benefits
 
-- Prevents abrupt position changes
-- Ensures goals complete their cleanup logic
-- Maintains smooth NPC behavior
-- No manual intervention required
+- Prevents NPCs from being removed while in unstable positions (like floating)
+- Ensures smooth transitions between goals
+- Maintains realistic NPC behavior
+- Automatic handling of edge cases
 
 ### Example Scenario
 
@@ -327,9 +355,11 @@ npc.addGoal(walkGoal);
 npc.removeGoal(walkGoal);
 
 // The goal will:
-// 1. Continue walking until it reaches the destination or can't continue
-// 2. Then be automatically removed from the goal list
-// 3. A new goal will be selected (if available)
+// 1. Check if it can be removed immediately (canBeRemovedNow())
+// 2. If NPC is floating during movement, it will be queued for removal
+// 3. Continue walking until NPC has solid ground beneath it
+// 4. Then be automatically removed from the goal list
+// 5. A new goal will be selected (if available)
 ```
 
 ## Best Practices for Custom Goals
@@ -351,6 +381,7 @@ npc.removeGoal(walkGoal);
 9. **Clean Resources**: Always clean up in `stop()` method
 10. **Check Conditions**: Use `canUse()` and `canContinue()` for proper goal lifecycle
 11. **Avoid Long Operations**: Keep `tick()` method lightweight for performance
+12. **Override canBeRemovedNow**: For movement-based goals, check if NPC is in stable position before allowing removal
 
 ## Notes
 
