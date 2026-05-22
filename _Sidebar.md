@@ -12,6 +12,7 @@
 - [[Path System|PLUGIN-Path-System]]
 - [[Goals|PLUGIN-Goals]]
 - [[Expression Parser|PLUGIN-Expression-Parser]]
+- [[Skript Support|PLUGIN-Skript-Support]]
 
 ### API Documentation
 - [[API Home|API-Home]]
