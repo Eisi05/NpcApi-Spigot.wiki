@@ -633,6 +633,12 @@ on NpcInteractEvent:
     send "Triggered!" to {_player}
 ```
 
+---
+
+### Additional Resources
+For more information about Skript-Reflect syntax and features, visit:  
+https://tpgamesnl.gitbook.io/skript-reflect/basics
+
 </details>
 
 <details>
