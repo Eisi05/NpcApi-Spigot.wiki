@@ -2,13 +2,6 @@
 
 Create, customize, and manage player-like NPCs with an in-game editor GUI, click actions, AI goals, and a built-in path system.
 
-> ## ⚠️ Alpha Notice ⚠️
->
-> The alpha version allows you to add entity AI goals to NPCs.  
-> It is not fully tested yet and may be unstable.
->
-> If you encounter any issues, bugs, or have feature suggestions, feel free to contact me.
-
 **If you have any suggestions or encounter any issues, you can use the issue page or via Discord @Eisi05**
 
 *If you want to make a tutorial video about it, feel free to do so*
@@ -59,7 +52,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 - **Path system**
     - Create paths using points, visualize them, test them with a temporary NPC, and reuse them in NPC actions.
 - **AI Goals**
-    - Configure NPC behavior with built-in goals: Walk to Location, Follow Entity, Attack Entity, Look Around, Wait, and Wander.
+    - Configure NPC behavior with built-in goals: Walk to Location, Walk Path, Follow Entity, Attack Entity, Look Around, Wait, and Wander.
     - Set target predicates using expressions for dynamic entity selection.
 - **Expression Parser**
     - Use mathematical expressions with variables, functions, and boolean logic.
@@ -346,6 +339,7 @@ Goals give NPCs autonomous behavior. Configure them via the NPC editor GUI.
 ### Available Goals
 
 - **Walk to Location**: NPC walks to a specific location using pathfinding
+- **Walk Path**: NPC walks along a saved path
 - **Follow Entity**: NPC follows a target entity by UUID
 - **Attack Entity**: NPC attacks nearby matching entities
 - **Look Around**: NPC looks around randomly (idle behavior)
@@ -367,7 +361,7 @@ Example predicates:
 - `$entity.health < 10` - Attack low health entities
 - `$distance < 10 && $entity.health > 5` - Combined conditions
 
-For more details, see the [full Goals documentation](https://github.com/Eisi05/NpcPlugin-Spigot/wiki/PLUGIN-Goals).
+For more details, see the [full Goals documentation](https://github.com/Eisi05/NpcPlugin-Api/wiki/PLUGIN-Goals).
 
 </details>
 
@@ -408,7 +402,7 @@ Examples:
 - `$global.score + 1` - Increment variable
 - `($entity.health < 10) * 5` - Conditional value
 
-For the full syntax reference, see the [Expression Parser documentation](https://github.com/Eisi05/NpcPlugin-Spigot/wiki/PLUGIN-Expression-Parser).
+For the full syntax reference, see the [Expression Parser documentation](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Expression-Parser).
 
 </details>
 

@@ -17,6 +17,15 @@ Makes the NPC walk to a specific location using advanced pathfinding.
 - **Allow Diagonal**: Whether diagonal movement is allowed
 - **With Rotation**: Whether to include head rotation packets
 
+### Walk Path Goal
+
+Makes the NPC walk along a specified path.
+
+**Configuration Options:**
+- **Path**: The path to follow
+- **Speed**: Movement speed (0.1-1.0)
+- **With Rotation**: Whether to include head rotation packets
+
 ### Follow Entity Goal
 
 Makes the NPC follow a target entity while maintaining a specified distance.

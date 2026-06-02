@@ -6,7 +6,7 @@
 - `/npc copy <uuid>`
 - `/npc edit` (toggle edit-mode)
 - `/npc list` (opens NPC list GUI)
-- `/npc tp <uuid>`
+- `/npc tp <uuid> [location] [rotation]`
 - `/npc tphere <uuid>`
 - `/npc reload`
 - `/npc version`
@@ -21,6 +21,7 @@
 - `/npc help` (shows help message)
 - `/npc issue` (shows issue tracker link)
 - `/npc wiki` (shows wiki link)
+- `/npc message <player> <message>` (Can be used in command actions to send a message which also allows '&' color codes)
 
 ## Config
 
