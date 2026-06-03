@@ -109,6 +109,7 @@ The GUI lets you change things like:
 - Scale
 - Teleport to NPC / teleport NPC to you
 - Delete NPC
+- Goals
 
 </details>
 
@@ -417,7 +418,7 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc copy <uuid>`
 - `/npc edit` (toggle edit-mode)
 - `/npc list` (opens NPC list GUI)
-- `/npc tp <uuid>`
+- `/npc tp <uuid> [location] [rotation]`
 - `/npc tphere <uuid>`
 - `/npc reload`
 - `/npc version`
@@ -432,6 +433,9 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc config input-time [seconds]`
 - `/npc config auto-update [true|false]`
 - `/npc config placeholder-timer [ticks]`
+- `/npc config check-valid-path [true|false]`
+- `/npc config walking-viewer-distance [distance]`
+- `/npc config precise-sleeping-hitbox [true|false]`
 - `/npc config list`
 
 ### Exceptions (startup load failures)
@@ -489,8 +493,14 @@ Variables can also be managed via the SetVariable click action and used in expre
     - Conversation timeout in seconds (if `< 0`, no timeout).
 - `auto-update`:
     - Automatically updates NPCs after option changes.
-- `placeholderTimer`:
+- `placeholder-timer`:
     - Time in ticks between placeholder refreshes.
+- `check-path`:
+  - Checks if a path is valid (solid block beneath the path)
+- `walking-viewer-distance`:
+  - Distance in blocks at which players can see NPCs walking
+- `precise-sleeping-hitbox`:
+  - If true, uses precise hitbox detection for sleeping NPCs
 
 </details>
 

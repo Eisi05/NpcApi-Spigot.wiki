@@ -32,6 +32,9 @@
 - `/npc config input-time [seconds]`
 - `/npc config auto-update [true|false]`
 - `/npc config placeholder-timer [ticks]`
+- `/npc config check-valid-path [true|false]`
+- `/npc config walking-viewer-distance [distance]`
+- `/npc config precise-sleeping-hitbox [true|false]`
 - `/npc config list`
 
 ## Exceptions (startup load failures)
