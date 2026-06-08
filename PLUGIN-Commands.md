@@ -87,3 +87,14 @@ Main subcommands:
 Used with the `Wait` click action (command mode):
 
 - `/npc wait <player> <name> [values...]`
+
+### Variables
+
+Manage server-wide global variables via commands:
+
+- `/npc variable list` - List all global variables
+- `/npc variable get <name>` - Get a variable's value
+- `/npc variable set <name> <expression>` - Set a variable (supports expressions)
+- `/npc variable delete <name>` - Delete a variable
+
+Variables can also be managed via the SetVariable click action and used in expressions throughout the plugin.
