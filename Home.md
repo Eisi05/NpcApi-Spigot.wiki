@@ -10,6 +10,7 @@ This wiki contains documentation for both:
 - [Plugin Home](PLUGIN-Home)
 - [Click Actions](PLUGIN-Click-Actions)
 - [Commands](PLUGIN-Commands)
+- [Skins](PLUGIN-Skins)
 - [Path System](PLUGIN-Path-System)
 - [Goals](PLUGIN-Goals)
 - [Expression Parser](PLUGIN-Expression-Parser)

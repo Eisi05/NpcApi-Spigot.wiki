@@ -96,7 +96,7 @@ If the NPC is **not editable**, you’ll get a message like `This NPC is not edi
 The GUI lets you change things like:
 
 - Name
-- Skin (player name / UUID / local `.png` file)
+- Skin (player name / UUID / local `.png` / `.yml` file / PlaceholderAPI)
 - “Use Player Skin” (per-player skin)
 - Equipment slots
 - Visibility / enabled state
@@ -110,6 +110,8 @@ The GUI lets you change things like:
 - Teleport to NPC / teleport NPC to you
 - Delete NPC
 - Goals
+
+For detailed information on setting skins, see the [Skins guide](https://github.com/Eisi05/NpcPlugin-Spigot/wiki/PLUGIN-Skins).
 
 </details>
 
@@ -436,6 +438,7 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc config check-valid-path [true|false]`
 - `/npc config walking-viewer-distance [distance]`
 - `/npc config precise-sleeping-hitbox [true|false]`
+- `/npc config load-chunks-on-path [true|false]`
 - `/npc config list`
 
 ### Exceptions (startup load failures)
@@ -501,6 +504,8 @@ Variables can also be managed via the SetVariable click action and used in expre
   - Distance in blocks at which players can see NPCs walking
 - `precise-sleeping-hitbox`:
   - If true, uses precise hitbox detection for sleeping NPCs
+- `load-chunks-on-path`:
+  - If true, loads chunks on the path of the NPCs
 
 </details>
 
