@@ -17,6 +17,8 @@ Makes the NPC walk to a specific location using advanced pathfinding.
 - **Allow Diagonal**: Whether diagonal movement is allowed
 - **With Rotation**: Whether to include head rotation packets
 
+---
+
 ### Walk Path Goal
 
 Makes the NPC walk along a specified path.
@@ -25,6 +27,8 @@ Makes the NPC walk along a specified path.
 - **Path**: The path to follow
 - **Speed**: Movement speed (0.1-1.0)
 - **With Rotation**: Whether to include head rotation packets
+
+---
 
 ### Follow Entity Goal
 
@@ -35,6 +39,8 @@ Makes the NPC follow a target entity while maintaining a specified distance.
 - **Follow Distance**: Distance to maintain from target (default: 10.0 blocks)
 - **Stop Distance**: Distance at which to stop following (default: 1.5 blocks)
 - **Speed**: Movement speed (default: 0.5)
+
+---
 
 ### Attack Entity Goal
 
@@ -78,6 +84,8 @@ $distance < 10 && $entity.type == "player"  // Players within 10 blocks
 [if entity @s[type=skeleton]]      // Only skeletons
 ```
 
+---
+
 ### Look Around Goal
 
 Makes the NPC look around randomly, serving as an idle/wait behavior.
@@ -86,12 +94,16 @@ Makes the NPC look around randomly, serving as an idle/wait behavior.
 - **Min Duration**: Minimum looking duration in ticks (default: 20 ticks)
 - **Max Duration**: Maximum looking duration in ticks (default: 80 ticks)
 
+---
+
 ### Wait Goal
 
 Makes the NPC wait/idle for a specified duration.
 
 **Configuration Options:**
 - **Duration**: Wait time in ticks (20 ticks = 1 second)
+
+---
 
 ### Wander Goal
 
@@ -102,3 +114,19 @@ Makes the NPC wander randomly within a specified radius.
 - **Min Duration**: Minimum pause between movements
 - **Max Duration**: Maximum pause between movements
 - **Speed**: Movement speed
+
+---
+
+## Condition Expression
+
+The condition expressions follow the same syntax as other [Expressions](PLUGIN-Expression-Parser).
+
+#### Available variables:
+- **$distance**: The distance between the npc and the target location (for Path this is the end location)
+- **$npx.x**: The x coordinate of NPC
+- **$npx.y**: The y coordinate of NPC
+- **$npx.z**: The z coordinate of NPC
+- **$target.x**: The x coordinate of the target location (for attack entity goal it is **$entity.x**)
+- **$target.y**: The y coordinate of the target location (for attack entity goal it is **$entity.y**)
+- **$target.z**: The z coordinate of the target location (for attack entity goal it is **$entity.z**)
+
