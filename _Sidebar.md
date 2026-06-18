@@ -14,6 +14,7 @@
 - [[Goals|PLUGIN-Goals]]
 - [[Expression Parser|PLUGIN-Expression-Parser]]
 - [[Skript Support|PLUGIN-Skript-Support]]
+- [[Conversation|PLUGIN-Conversation]]
 
 ### API Documentation
 - [[API Home|API-Home]]
