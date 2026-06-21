@@ -15,6 +15,7 @@ This wiki contains documentation for both:
 - [Goals](PLUGIN-Goals)
 - [Expression Parser](PLUGIN-Expression-Parser)
 - [Skript Support](PLUGIN-Skript-Support)
+- [Conversation](PLUGIN-Conversation)
 
 ## API documentation
 

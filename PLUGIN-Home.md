@@ -12,3 +12,4 @@ This section documents how to use **NpcPlugin** on your server (commands, GUI us
 - [Goals](PLUGIN-Goals)
 - [Expression Parser](PLUGIN-Expression-Parser)
 - [Skript Support](PLUGIN-Skript-Support)
+- [Conversation](PLUGIN-Conversation)
