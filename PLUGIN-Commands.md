@@ -36,6 +36,7 @@
 - `/npc config walking-viewer-distance [distance]`
 - `/npc config precise-sleeping-hitbox [true|false]`
 - `/npc config load-chunks-on-path [true|false]`
+- `/npc config name-display`
 - `/npc config list`
 
 ## Exceptions (startup load failures)
