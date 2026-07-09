@@ -4,6 +4,9 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 **If you have any suggestions or encounter any issues, you can use the issue page or via Discord @Eisi05**
 
+### 🌍 Translations & Localization:
+> If you want to add a new language to the project, please reach out to me so I can set it up on Crowdin for you! Or you can send me a translated .zip file directly
+
 *If you want to make a tutorial video about it, feel free to do so*
 
 ## Supported Versions
@@ -59,7 +62,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
     - Support for local, instance, and global variables.
     - Execute commands within expressions and use their results.
 - **Localization + PlaceholderAPI**
-    - Ships with language files (default `en`).
+    - Ships with language files (default `en_US`).
     - PlaceholderAPI is supported (soft-depend): placeholders can be used in plugin messages where applicable.
 
 ## Guides
@@ -72,7 +75,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 2. Start the server once.
 3. Configure (optional):
     - `plugins/NpcPlugin/config.yml`
-    - `plugins/NpcPlugin/lang/<language>/*.yml`
+    - `plugins/NpcPlugin/lang/<language>/*.json`
 4. Restart or run `/npc reload`.
 
 ### Quick Start
@@ -500,13 +503,13 @@ Variables can also be managed via the SetVariable click action and used in expre
 - `placeholder-timer`:
     - Time in ticks between placeholder refreshes.
 - `check-path`:
-  - Checks if a path is valid (solid block beneath the path)
+    - Checks if a path is valid (solid block beneath the path)
 - `walking-viewer-distance`:
-  - Distance in blocks at which players can see NPCs walking
+    - Distance in blocks at which players can see NPCs walking
 - `precise-sleeping-hitbox`:
-  - If true, uses precise hitbox detection for sleeping NPCs
+    - If true, uses precise hitbox detection for sleeping NPCs
 - `load-chunks-on-path`:
-  - If true, loads chunks on the path of the NPCs
+    - If true, loads chunks on the path of the NPCs
 
 </details>
 
