@@ -96,7 +96,7 @@ If the NPC is **not editable**, you’ll get a message like `This NPC is not edi
 The GUI lets you change things like:
 
 - Name
-- Skin (player name / UUID / local `.png` / `.yml` file / PlaceholderAPI)
+- Skin (player name / UUID / local `.png` / URL / `.yml` file / PlaceholderAPI)
 - “Use Player Skin” (per-player skin)
 - Equipment slots
 - Visibility / enabled state

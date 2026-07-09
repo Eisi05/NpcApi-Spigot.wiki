@@ -25,6 +25,12 @@ Enter a path to a local PNG file (relative to server root):
 
 The file must exist and be a valid skin texture.
 
+### URL
+
+Enter a URL to a PNG file:
+
+- `https://www.minecraftskins.com/uploads/skins/2026/07/04/ralphina-skin-24171173.png`
+
 ### Local .yml file
 
 Enter a path to a YAML file containing texture data:
