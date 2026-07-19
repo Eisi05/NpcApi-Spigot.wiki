@@ -4,6 +4,16 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 **If you have any suggestions or encounter any issues, you can use the issue page or via Discord @Eisi05**
 
+> ⚠️ **Warning**
+> Version **3.0.0-alpha** now uses the **.json** format to store NPCs. Existing **.npc** files will be automatically migrated, and a backup will be created before the migration.
+>
+> If you encounter any issues or have suggestions, please let me know.
+>
+> **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.0.0-alpha**.
+
+### 🌍 Translations & Localization:
+> If you want to add a new language to the project, please reach out to me so I can set it up on Crowdin for you! Or you can send me a translated .zip file directly
+
 *If you want to make a tutorial video about it, feel free to do so*
 
 ## Supported Versions
