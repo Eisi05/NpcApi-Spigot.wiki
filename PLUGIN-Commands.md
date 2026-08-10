@@ -2,26 +2,34 @@
 
 ## Core
 
-- `/npc create`
-- `/npc copy <uuid>`
+- `/npc create [tags...]`
+- `/npc copy <npc>`
 - `/npc edit` (toggle edit-mode)
+- `/npc edit <npc>` (edit specific NPC)
+- `/npc edit <npc> <key> <value>` (edit specific NPC option)
+- `/npc delete <npc> [force]` (delete specific NPC)
 - `/npc list` (opens NPC list GUI)
-- `/npc tp <uuid> [location] [rotation]`
-- `/npc tphere <uuid>`
-- `/npc reload`
+- `/npc tp <npc> [location] [rotation]`
+- `/npc tphere <npc>`
+- `/npc reload [npc]`
 - `/npc version`
 - `/npc update` (checks for a new plugin version)
-- `/npc cancel <uuid>` (cancels NPC click action)
+- `/npc cancel <npc>` (cancels NPC click action)
 - `/npc cancel all` (cancels all NPC click actions)
-- `/npc load <id>` (loads NPC from storage)
-- `/npc load <id> <location>` (loads NPC at specific location)
-- `/npc load <id> <location> <rotation>` (loads NPC at specific location with rotation)
-- `/npc execute <id>` (executes NPC click action on self)
-- `/npc execute <id> <target>` (executes NPC click action on target)
+- `/npc load <npc>` (loads NPC from storage)
+- `/npc load <npc> <location>` (loads NPC at specific location)
+- `/npc load <npc> <location> <rotation>` (loads NPC at specific location with rotation)
+- `/npc click <npc>` (executes NPC click action on self)
+- `/npc click <npc> <target>` (executes NPC click action on target)
+- `/npc move <npc> turn <degree>` (rotates NPC by relative degrees)
+- `/npc move <npc> <flag> [steps] [speed]` (moves NPC using direction flags)
 - `/npc help` (shows help message)
 - `/npc issue` (shows issue tracker link)
 - `/npc wiki` (shows wiki link)
 - `/npc message <player> <message>` (Can be used in command actions to send a message which also allows '&' color codes)
+- `/npc tag <npc> add <tag>` (adds a tag to an NPC)
+- `/npc tag <npc> remove <tag>` (removes a tag from an NPC)
+- `/npc tag <npc> list` (lists all tags of an NPC)
 
 ## Config
 
@@ -83,6 +91,33 @@ Main subcommands:
 - `delete <name>` (deletes a movement recording)
 - `play <name> [speed]` (plays a recording on self)
 - `play <name> <target> [speed]` (plays a recording on target)
+
+## Execute Context (**Paper only**)
+
+Execution modifiers allowing dynamic target selection and context redirection for NPC subcommands:
+
+- `/npc execute as <selector> run <command>` (executes targeted NPC command as the selected NPC context)
+- `/npc execute at <selector> run <command>` (executes targeting location and orientation of selected NPC)
+- `/npc execute positioned as <selector> run <command>` (executes at the position of selected NPC)
+- `/npc execute rotated as <selector> run <command>` (executes with the rotation angles of selected NPC)
+
+---
+
+## NPC Selector System (**Paper only**)
+
+The target selector system (`NpcSelector`) parses entity target syntax matching standard Minecraft target selectors to query registered NPCs:
+
+* **Target Specifiers**:
+    * `@a` – Matches all loaded/registered NPCs.
+    * `@s` – Matches the self-referential NPC currently targeted inside an active `/npc execute` context.
+    * `@n` / `@p` – Targets the single nearest NPC relative to the command source origin.
+    * `@r` – Selects a random NPC candidate.
+    * `<name|uuid>` – Directly queries an NPC by display name or unique ID.
+* **Filter Arguments (`[...]`)**:
+    * `tag=<value>` / `tag=!<value>` – Filters NPCs possessing (or missing) specific assigned tags.
+    * `nbt={<key>:<value>}` – Evaluates target options against specific internal `NpcOption` states or custom stored data.
+    * `distance=<min>..<max>` – Constrains candidates based on Euclidean distance boundaries from the execution origin.
+    * `limit=<count>` – Restricts maximum return results.
 
 ## Wait trigger
 
