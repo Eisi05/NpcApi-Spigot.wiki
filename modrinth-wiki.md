@@ -515,10 +515,10 @@ Main subcommands:
 
 Execution modifiers allowing dynamic target selection and context redirection for NPC subcommands:
 
-- `/npc execute as <selector> run <command>` (executes targeted NPC command as the selected NPC context)
-- `/npc execute at <selector> run <command>` (executes targeting location and orientation of selected NPC)
-- `/npc execute positioned as <selector> run <command>` (executes at the position of selected NPC)
-- `/npc execute rotated as <selector> run <command>` (executes with the rotation angles of selected NPC)
+- `/npc execute as <selector> do <command>` (executes targeted NPC command as the selected NPC context)
+- `/npc execute at <selector> do <command>` (executes targeting location and orientation of selected NPC)
+- `/npc execute positioned as <selector> do <command>` (executes at the position of selected NPC)
+- `/npc execute rotated as <selector> do <command>` (executes with the rotation angles of selected NPC)
 
 ---
 
