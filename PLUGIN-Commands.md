@@ -2,11 +2,11 @@
 
 ## Core
 
-- `/npc create [tags...]`
+- `/npc create [options]` (options are defined in key-value pairs like `--name "Test"`)
 - `/npc copy <npc>`
 - `/npc edit` (toggle edit-mode)
 - `/npc edit <npc>` (edit specific NPC)
-- `/npc edit <npc> <key> <value>` (edit specific NPC option)
+- `/npc edit <npc> <options>` (edit specific NPC option, which are defined in key-value pairs like `--name "Test"`)
 - `/npc delete <npc> [force]` (delete specific NPC)
 - `/npc list` (opens NPC list GUI)
 - `/npc tp <npc> [location] [rotation]`
@@ -30,6 +30,7 @@
 - `/npc tag <npc> add <tag>` (adds a tag to an NPC)
 - `/npc tag <npc> remove <tag>` (removes a tag from an NPC)
 - `/npc tag <npc> list` (lists all tags of an NPC)
+- `/npc animation <animation> [targets]` (plays an animation on the specified targets)
 
 ## Config
 
