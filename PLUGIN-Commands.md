@@ -31,6 +31,8 @@
 - `/npc tag <npc> remove <tag>` (removes a tag from an NPC)
 - `/npc tag <npc> list` (lists all tags of an NPC)
 - `/npc animation <animation> [targets]` (plays an animation on the specified targets)
+- `/npc languages reload` (reloads all language files from disk)
+- `/npc languages restore`(restores default language files from resources, overwrites all 'official' language files)
 
 ## Config
 
@@ -93,7 +95,7 @@ Main subcommands:
 - `play <name> [speed]` (plays a recording on self)
 - `play <name> <target> [speed]` (plays a recording on target)
 
-## Execute Context (**Paper only**)
+## Execute Context
 
 Execution modifiers allowing dynamic target selection and context redirection for NPC subcommands:
 
@@ -104,7 +106,7 @@ Execution modifiers allowing dynamic target selection and context redirection fo
 
 ---
 
-## NPC Selector System (**Paper only**)
+## NPC Selector System
 
 The target selector system (`NpcSelector`) parses entity target syntax matching standard Minecraft target selectors to query registered NPCs:
 
