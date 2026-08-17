@@ -31,7 +31,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 ## Links
 
-- **Plugin docs**: https://github.com/Eisi05/NpcPlugin-Spigot/wiki
+- **Plugin docs**: https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Home
 - **API / Developer docs**:
     - Spigot: https://github.com/Eisi05/NpcApi-Spigot/wiki
     - Paper: https://github.com/Eisi05/NpcApi-Paper/wiki
@@ -116,7 +116,7 @@ The GUI lets you change things like:
 - Delete NPC
 - Goals
 
-For detailed information on setting skins, see the [Skins guide](https://github.com/Eisi05/NpcPlugin-Spigot/wiki/PLUGIN-Skins).
+For detailed information on setting skins, see the [Skins guide](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Skins).
 
 </details>
 
@@ -369,7 +369,7 @@ Example predicates:
 - `$entity.health < 10` - Attack low health entities
 - `$distance < 10 && $entity.health > 5` - Combined conditions
 
-For more details, see the [full Goals documentation](https://github.com/Eisi05/NpcPlugin-Api/wiki/PLUGIN-Goals).
+For more details, see the [full Goals documentation](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Goals).
 
 </details>
 
