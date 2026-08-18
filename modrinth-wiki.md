@@ -33,8 +33,8 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 - **Plugin docs**: https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Home
 - **API / Developer docs**:
-    - Spigot: https://github.com/Eisi05/NpcApi-Spigot/wiki
-    - Paper: https://github.com/Eisi05/NpcApi-Paper/wiki
+    - Spigot: https://github.com/Eisi05/NpcApi-Spigot/wiki/API-Home
+    - Paper: https://github.com/Eisi05/NpcApi-Paper/wiki/API-Home
 
 ## Highlights
 
