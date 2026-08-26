@@ -15,14 +15,14 @@ Path path = PathfindingUtils.findPath(
   waypoints,
   50_000,     // maxIterations
   true,       // allowDiagonalMovement
-  null        // progressListener (segmentIndex, totalSegments)
+  null        // progressListener (progress in percent)
 );
 ```
 
 Async:
 
 ```java
-PathfindingUtils.findPathAsync(waypoints, 50_000, true, (i, total) -> {
+PathfindingUtils.findPathAsync(waypoints, 50_000, true, (progress) -> {
   // progress updates
 }).thenAccept(path -> {
   // use the path

@@ -466,6 +466,7 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc config walking-viewer-distance [distance]`
 - `/npc config precise-sleeping-hitbox [true|false]`
 - `/npc config load-chunks-on-path [true|false]`
+- `/npc config pathfinding-factory [a_star|bounding_box] [gridStep]`
 - `/npc config name-display`
 - `/npc config list`
 
@@ -487,7 +488,7 @@ Main subcommands:
 - `point remove [index|location]`
 - `point list [page]`
 - `point clear`
-- `create [name] [maxIterations] [allowDiagonalMovement]`
+- `create [name] [pathfinder] [maxIterations] [allowDiagonalMovement]`
 - `delete <name>`
 - `list [page]`
 - `visualize [name]`
@@ -585,6 +586,12 @@ Variables can also be managed via the SetVariable click action and used in expre
     - If true, uses precise hitbox detection for sleeping NPCs
 - `load-chunks-on-path`:
     - If true, loads chunks on the path of the NPCs
+- `pathfinding-factory`:
+    - Pathfinder factory to use. Options are ASTAR and BOUNDING_BOX <gridStep> (e.g. "BOUNDING_BOX 0.5"). <gridStep> must be between 0.01 and 1.0.
+    - BOUNDING_BOX is based on Theta* and provides more precise collision detection, e.g. for blocks that are solid but can still be walked through (like a shelf).
+- `pathfinding-passable-override`:
+  - List of block types that should be considered passable for pathfinding even though they are normally solid (like a shelf).
+  - _This is only editable via the config.yml file and not via the `/npc config` command!_
 
 </details>
 

@@ -47,6 +47,7 @@
 - `/npc config walking-viewer-distance [distance]`
 - `/npc config precise-sleeping-hitbox [true|false]`
 - `/npc config load-chunks-on-path [true|false]`
+- `/npc config pathfinding-factory [a_star|bounding_box] [gridStep]`
 - `/npc config name-display`
 - `/npc config list`
 
@@ -68,7 +69,7 @@ Main subcommands:
 - `point remove [index|location]`
 - `point list [page]`
 - `point clear`
-- `create [name] [maxIterations] [allowDiagonalMovement]`
+- `create [name] [pathfinder] [maxIterations] [allowDiagonalMovement]`
 - `delete <name>`
 - `list [page]`
 - `visualize [name]`
