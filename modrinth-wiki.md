@@ -10,7 +10,7 @@
 [![generic-singular](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/translate/generic-singular_64h.png)](https://crowdin.com/project/npcplugin)
 [![discord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-singular_64h.png)](https://discord.com/users/486889436022571008)
 
-<b>If you have any suggestions, would like a feature to be added, or encounter any issues, you can use the [issue page](https://github.com/Eisi05/NpcApi-Spigot/issues) or contact me on Discord @eisi05.</b>
+<b>If you have any suggestions, would like a feature to be added, or encounter any issues, you can use the [issue page](https://github.com/Eisi05/NpcApi-Spigot/issues) or contact me on Discord @eisi05</b>
 </div>
 
 # NpcPlugin
