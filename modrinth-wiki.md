@@ -20,7 +20,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 > ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.3.x**.
 
 ### 🌍 Translations & Localization:
-> If you want to add a new language to the project, please reach out to me so I can set it up on Crowdin for you! Or you can send me a translated .zip file directly
+> If you want to add a new language to the project, please reach out to me so I can set it up on [Crowdin](https://crowdin.com/project/npcplugin) for you! Or you can send me a translated .zip file directly
 
 *If you want to make a tutorial video about it, feel free to do so*
 
