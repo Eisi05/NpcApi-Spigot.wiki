@@ -32,7 +32,7 @@
 - `/npc tag <npc> list` (lists all tags of an NPC)
 - `/npc animation <animation> [targets]` (plays an animation on the specified targets)
 - `/npc languages reload` (reloads all language files from disk)
-- `/npc languages restore`(restores default language files from resources, overwrites all 'official' language files)
+- `/npc languages restore [language]`(restores default language files from resources, overwrites all 'official' language files)
 
 ## Config
 
