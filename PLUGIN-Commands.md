@@ -33,6 +33,7 @@
 - `/npc animation <animation> [targets]` (plays an animation on the specified targets)
 - `/npc languages reload` (reloads all language files from disk)
 - `/npc languages restore [language]`(restores default language files from resources, overwrites all 'official' language files)
+- `/npc permission <player> <permission>` (Checks if a player has a specific permission)
 
 ## Config
 

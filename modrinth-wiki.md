@@ -1,26 +1,13 @@
-<div align="center">
-  
-[![paper](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/paper_64h.png)](https://papermc.io/)
-[![purpur](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/purpur_64h.png)](https://purpurmc.org/)
-[![spigot](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/spigot_64h.png)](https://www.spigotmc.org/)
-[![java](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/built-with/java21_64h.png)](https://www.java.com/)
-<br>
-[![github](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_64h.png)](https://github.com/Eisi05/NpcApi-Spigot)
-[![ghpages](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/ghpages_64h.png)](https://github.com/Eisi05/NpcApi-Spigot/wiki)
-[![generic-singular](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/translate/generic-singular_64h.png)](https://crowdin.com/project/npcplugin)
-[![discord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-singular_64h.png)](https://discord.com/users/486889436022571008)
-
-<b>If you have any suggestions, would like a feature to be added, or encounter any issues, you can use the [issue page](https://github.com/Eisi05/NpcApi-Spigot/issues) or contact me on Discord @eisi05</b>
-</div>
-
 # NpcPlugin
 
 Create, customize, and manage player-like NPCs with an in-game editor GUI, click actions, AI goals, and a built-in path system.
 
-> ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.3.x**.
+**If you have any suggestions or encounter any issues, you can use the issue page or via Discord @Eisi05**
+
+> ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.2.x**.
 
 ### 🌍 Translations & Localization:
-> If you want to add a new language to the project, please reach out to me so I can set it up on [Crowdin](https://crowdin.com/project/npcplugin) for you! Or you can send me a translated .zip file directly
+> If you want to add a new language to the project, please reach out to me so I can set it up on Crowdin for you! Or you can send me a translated .zip file directly
 
 *If you want to make a tutorial video about it, feel free to do so*
 
@@ -176,6 +163,7 @@ Example:
 #### `Server` (BungeeCord)
 
 Sends the player to another BungeeCord server.
+You have to use the server name specified in the BungeeCord config and not the server address!
 
 Example server name:
 
@@ -411,6 +399,7 @@ Use mathematical expressions in click actions, goal conditions, and variable cal
 **Special Variables**:
 - `$self.rightClick` / `$self.leftClick` - Click type (1 or 0)
 - `$self.sneaking`, `$self.flying`, `$self.op` - Player state
+- `$self.permission.<permission>` - Player permission check
 - `$loop.index` - Loop iteration index
 
 ### Command Execution
@@ -464,7 +453,7 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc tag <npc> list` (lists all tags of an NPC)
 - `/npc animation <animation> [targets]` (plays an animation on the specified targets)
 - `/npc languages reload` (reloads all language files from disk)
-- `/npc languages restore [language]`(restores default language files from resources, overwrites all 'official' language files)
+- `/npc languages restore`(restores default language files from resources, overwrites all 'official' language files)
 
 ### Config
 

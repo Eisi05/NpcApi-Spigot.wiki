@@ -43,6 +43,9 @@ These variables exist for every click-action execution (they do not require `Set
     - `1` if the player is sneaking, else `0`
 - `$self.op`
     - `1` if the player is sneaking, else `0`
+- `$self.permission.<permission>`
+    - `1` if the player has the specified permission, else `0`
+    - `<permission>` is a placeholder for the actual permission e.g. `$self.permission.npc.admin` checks if the player has the `npc.admin` permission
 - `$loop.index`
     - Current loop index (only meaningful inside `Loop` actions)
 
@@ -73,6 +76,7 @@ msg {player} You have $coins coins
 ## `Server`
 
 Sends the clicking player to a BungeeCord server.
+You have to use the server name specified in the BungeeCord config and not the server address!
 
 - Uses the `BungeeCord` plugin message channel
 - The stored server name can also contain variables
