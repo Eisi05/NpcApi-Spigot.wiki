@@ -2,7 +2,7 @@ NpcAPI can be used in 2 common ways:
 
 ## 1) As a server plugin dependency (compileOnly/provided)
 
-- You install **NpcPlugin** on the server.
+- You install **[NpcPlugin](https://modrinth.com/plugin/npc-plugin)** on the server.
 - Your plugin depends on it.
 
 ### Maven
@@ -18,7 +18,7 @@ NpcAPI can be used in 2 common ways:
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi</artifactId>
-  <version>3.3.5</version>
+  <version>3.3.6</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly 'com.github.Eisi05:NpcApi:3.3.5'
+  compileOnly 'com.github.Eisi05:NpcApi:3.3.6'
 }
 ```
 
@@ -64,7 +64,7 @@ You include NpcAPI as a normal dependency and shade/relocate it into your jar.
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi</artifactId>
-  <version>3.3.5</version>
+  <version>3.3.6</version>
 </dependency>
 ```
 
@@ -77,11 +77,11 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.Eisi05:NpcApi:3.3.5'
+  implementation 'com.github.Eisi05:NpcApi:3.3.6'
 }
 ```
 
 ## Requirements
 
-- Java 17+
-- Spigot 1.17+ (NpcAPI contains multi-version wrapper logic)
+- Java 21+
+- Spigot 1.20.6+ (NpcAPI contains multi-version wrapper logic)
