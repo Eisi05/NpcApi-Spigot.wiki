@@ -76,6 +76,8 @@ $instance.varName           // Explicit instance variable
 $local.varName              // Explicit local variable
 $self.varName               // Self/player scoped variable
 $loop.index                 // Loop-specific variable (only 'index' supported)
+$npc.hp                     // NPC health
+$npc.max_hp                 // NPC maximum health
 ```
 
 #### Special Variables (Player Context)

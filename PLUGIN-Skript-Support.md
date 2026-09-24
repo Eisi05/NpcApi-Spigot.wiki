@@ -22,6 +22,38 @@ Replace `<EventName>` with one of the events listed below.
 
 ---
 
+#### NpcDamageEvent
+
+Triggered when a player damages an NPC.
+
+**Note:** This event can be cancelled.
+
+**Available values:**
+
+- `event.getNpc()` → NPC
+- `event.getDamager()` → Player
+- `event.getDamage()` → double
+- `event.setDamage(double)` → void (allows modifying incoming damage)
+- `event.isCritical()` → boolean
+- `event.isMagic()` → boolean
+- `event.isCancelled()` → boolean
+
+---
+
+#### NpcDeathEvent
+
+Triggered when an NPC dies.
+
+**Note:** This event can be cancelled (prevents the NPC from dying).
+
+**Available values:**
+
+- `event.getNpc()` → NPC
+- `event.getKiller()` → Player
+- `event.isCancelled()` → boolean
+
+---
+
 #### NpcHideEvent
 
 Triggered after an NPC is hidden from a player.

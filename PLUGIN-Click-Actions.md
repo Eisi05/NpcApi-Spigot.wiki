@@ -48,6 +48,10 @@ These variables exist for every click-action execution (they do not require `Set
     - `<permission>` is a placeholder for the actual permission e.g. `$self.permission.npc.admin` checks if the player has the `npc.admin` permission
 - `$loop.index`
     - Current loop index (only meaningful inside `Loop` actions)
+- `$npc.hp`
+    - Current health of the NPC
+- `$npc.max_hp`
+    - Maximum health of the NPC
 
 ---
 

@@ -51,3 +51,16 @@ When walking stops:
 - `NpcStopWalkingEvent`
   - provides a `WalkingResult` (`SUCCESS`/`CANCELLED`)
   - you can decide whether the NPC’s real location should be updated
+
+## Combat events
+
+When an NPC takes damage from a player:
+
+- `NpcDamageEvent` (cancellable)
+  - provides `getDamager()`, `getDamage()`, `setDamage(double)`, `isCritical()`, `isMagic()`
+
+When an NPC dies:
+
+- `NpcDeathEvent` (cancellable)
+  - provides `getKiller()`
+

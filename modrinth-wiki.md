@@ -1,13 +1,28 @@
+<div align="center">
+
+[![paper](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/paper_64h.png)](https://modrinth.com/plugin/npc-plugin?loader=paper#download)
+[![purpur](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/purpur_64h.png)](https://modrinth.com/plugin/npc-plugin?loader=purpur#download)
+[![spigot](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/spigot_64h.png)](https://modrinth.com/plugin/npc-plugin?loader=spigot#download)
+[![java](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/built-with/java21_64h.png)](https://www.java.com/)
+<br>
+[![github](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_64h.png)](https://github.com/Eisi05/NpcApi-Spigot)
+[![ghpages](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/ghpages_64h.png)](https://github.com/Eisi05/NpcApi-Spigot/wiki)
+[![generic-singular](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/translate/generic-singular_64h.png)](https://crowdin.com/project/npcplugin)
+[![discord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-singular_64h.png)](https://discord.com/users/486889436022571008)
+
+<b>If you have any suggestions, would like a feature to be added, or encounter any issues, you can use the [issue page](https://github.com/Eisi05/NpcApi-Spigot/issues) or contact me on Discord @eisi05</b>
+</div>
+
 # NpcPlugin
 
 Create, customize, and manage player-like NPCs with an in-game editor GUI, click actions, AI goals, and a built-in path system.
 
-**If you have any suggestions or encounter any issues, you can use the issue page or via Discord @Eisi05**
+> ⚠️ **Paper is currently in an alpha/beta build for 26.3, so the plugin may break in a later Paper build! This is why versions 3.4.x are tagged with `-SNAPSHOT`!**
 
-> ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.2.x**.
+> ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.x.x**.
 
 ### 🌍 Translations & Localization:
-> If you want to add a new language to the project, please reach out to me so I can set it up on Crowdin for you! Or you can send me a translated .zip file directly
+> If you want to add a new language to the project, please reach out to me so I can set it up on [Crowdin](https://crowdin.com/project/npcplugin) for you! Or you can send me a translated .zip file directly
 
 *If you want to make a tutorial video about it, feel free to do so*
 
@@ -107,6 +122,7 @@ The GUI lets you change things like:
 - Visibility / enabled state
 - Tab list visibility
 - Hide nametag
+- Combat
 - Pose
 - Skin parts
 - Glowing + color
@@ -163,7 +179,6 @@ Example:
 #### `Server` (BungeeCord)
 
 Sends the player to another BungeeCord server.
-You have to use the server name specified in the BungeeCord config and not the server address!
 
 Example server name:
 
@@ -399,8 +414,9 @@ Use mathematical expressions in click actions, goal conditions, and variable cal
 **Special Variables**:
 - `$self.rightClick` / `$self.leftClick` - Click type (1 or 0)
 - `$self.sneaking`, `$self.flying`, `$self.op` - Player state
-- `$self.permission.<permission>` - Player permission check
 - `$loop.index` - Loop iteration index
+- `$self.permission.<permission>` - Player permission check
+- `$npc.hp`, `$npc.max_hp` - NPC health
 
 ### Command Execution
 
@@ -453,7 +469,7 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc tag <npc> list` (lists all tags of an NPC)
 - `/npc animation <animation> [targets]` (plays an animation on the specified targets)
 - `/npc languages reload` (reloads all language files from disk)
-- `/npc languages restore`(restores default language files from resources, overwrites all 'official' language files)
+- `/npc languages restore [language]`(restores default language files from resources, overwrites all 'official' language files)
 
 ### Config
 
@@ -592,8 +608,8 @@ Variables can also be managed via the SetVariable click action and used in expre
     - Pathfinder factory to use. Options are ASTAR and BOUNDING_BOX <gridStep> (e.g. "BOUNDING_BOX 0.5"). <gridStep> must be between 0.01 and 1.0.
     - BOUNDING_BOX is based on Theta* and provides more precise collision detection, e.g. for blocks that are solid but can still be walked through (like a shelf).
 - `pathfinding-passable-override`:
-  - List of block types that should be considered passable for pathfinding even though they are normally solid (like a shelf).
-  - _This is only editable via the config.yml file and not via the `/npc config` command!_
+    - List of block types that should be considered passable for pathfinding even though they are normally solid (like a shelf).
+    - _This is only editable via the config.yml file and not via the `/npc config` command!_
 
 </details>
 
@@ -635,6 +651,38 @@ Replace `<EventName>` with one of the events listed below.
 ---
 
 ### Available Events
+
+---
+
+#### NpcDamageEvent
+
+Triggered when a player damages an NPC.
+
+**Note:** This event can be cancelled.
+
+**Available values:**
+
+- `event.getNpc()` → NPC
+- `event.getDamager()` → Player
+- `event.getDamage()` → double
+- `event.setDamage(double)` → void (allows modifying incoming damage)
+- `event.isCritical()` → boolean
+- `event.isMagic()` → boolean
+- `event.isCancelled()` → boolean
+
+---
+
+#### NpcDeathEvent
+
+Triggered when an NPC dies.
+
+**Note:** This event can be cancelled (prevents the NPC from dying).
+
+**Available values:**
+
+- `event.getNpc()` → NPC
+- `event.getKiller()` → Player
+- `event.isCancelled()` → boolean
 
 ---
 
