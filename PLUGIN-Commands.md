@@ -70,14 +70,20 @@ Main subcommands:
 - `point remove [index|location]`
 - `point list [page]`
 - `point clear`
-- `create [name] [pathfinder] [maxIterations] [allowDiagonalMovement]`
+- `create <name>` (opens GUI with base navigation options)
+- `create <name> default` (creates with default preset)
+- `create <name> natural` (creates with natural preset)
+- `create <name> global` (creates with global preset)
+- `create <name> gui` (opens GUI with base navigation options)
+- `create <name> <preset|gui> --option value ...` (add specific navigation options)
 - `delete <name>`
 - `list [page]`
 - `visualize [name]`
 - `visualize points`
-- `record start|stop`
+- `record start [snap-to-grid]` (starts recording path points while walking)
+- `record stop` (stops recording)
 - `test <name> [speed]`
-- `edit <name>`
+- `edit <name>` (loads a saved path's waypoints for editing)
 
 ## Movement
 

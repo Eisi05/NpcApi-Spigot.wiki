@@ -151,6 +151,7 @@ WalkToLocationGoal walkGoal = new WalkToLocationGoal.Builder(targetLocation)
     .maxIterations(5000)          // max pathfinding iterations
     .allowDiagonal(true)          // allow diagonal movement
     .withRotation(true)           // include rotation packets
+    .pathfinder(customPathfinder) // custom pathfinder factory
     .completionCallback(result -> { // completion callback
         if(result == WalkingResult.SUCCESS) {
             Bukkit.broadcastMessage("NPC reached destination!");
@@ -158,6 +159,8 @@ WalkToLocationGoal walkGoal = new WalkToLocationGoal.Builder(targetLocation)
     })
     .build();
 ```
+
+The goal supports seamless re-pathing when the target changes, stuck detection, and path validation. It uses the default pathfinder from `NpcApi.config.pathfinderFactory()` unless a custom one is provided.
 
 ### LookAtGoal
 
@@ -178,10 +181,12 @@ npc.addGoal(goal1);
 ### AttackEntityGoal
 
 Makes the NPC attack nearby entities that match a predicate. Behavior varies based on held item:
+- WeaponMechanics guns: Custom ranged attack behavior (25 blocks)
 - Bow/Crossbow/Trident: Long range (15 blocks)
 - Sword/Axe/Other: Short range (3 blocks)
 - Only activates when target is in line of sight
 - Dynamically discovers targets within range
+- Uses pathfinding to reach targets
 
 ```java
 import de.eisi05.npc.api.ai.goals.AttackEntityGoal;
@@ -194,11 +199,15 @@ AttackEntityGoal attackGoal = new AttackEntityGoal(
     entity -> entity instanceof Player && ((Player) entity).getHealth() < 10
 );
 
-// With custom attack range
+// With custom attack range and speed
 AttackEntityGoal attackGoal = new AttackEntityGoal(
     entity -> entity instanceof Monster,
-    15.0  // custom attack range
+    15.0,  // custom attack range
+    0.5    // movement speed
 );
+
+// Set custom pathfinder
+attackGoal.setPathfinder(customPathfinder);
 ```
 
 ### LookAroundGoal
@@ -228,7 +237,7 @@ WaitGoal waitGoal = new WaitGoal(100);
 
 ### WanderGoal
 
-Makes the NPC wander randomly to nearby locations.
+Makes the NPC wander randomly to nearby locations. Supports ground, flying, and aquatic movement modes based on the NPC's navigation capabilities.
 
 ```java
 import de.eisi05.npc.api.ai.goals.WanderGoal;
@@ -236,13 +245,25 @@ import de.eisi05.npc.api.ai.goals.WanderGoal;
 // Default settings (10 block radius)
 WanderGoal wanderGoal = new WanderGoal();
 
-// Custom radius and speed
-WanderGoal wanderGoal = new WanderGoal(15, 60, 200, 0.3);
+// Custom radius and center location
+WanderGoal wanderGoal = new WanderGoal(15, centerLocation);
+
+// Full configuration
+WanderGoal wanderGoal = new WanderGoal(
+    15,              // radius (blocks)
+    40,              // min delay (ticks)
+    200,             // max delay (ticks)
+    0.3,             // speed (0.1-1.0)
+    centerLocation   // center location or null for NPC's location
+);
+
+// Set custom pathfinder
+wanderGoal.setPathfinder(customPathfinder);
 ```
 
 ### FollowEntityGoal
 
-Makes the NPC follow a target entity by UUID, maintaining a specified distance.
+Makes the NPC follow a target entity by UUID, maintaining a specified distance. Uses pathfinding to navigate to the target.
 
 ```java
 import de.eisi05.npc.api.ai.goals.FollowEntityGoal;
@@ -257,6 +278,9 @@ FollowEntityGoal followGoal = new FollowEntityGoal(
     2.0,    // stop distance
     0.5     // speed
 );
+
+// Set custom pathfinder
+followGoal.setPathfinder(customPathfinder);
 ```
 
 ## Usage Examples

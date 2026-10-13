@@ -24,9 +24,18 @@ Paths are shared and stored in:
 
 4. Create the path:
 
-   - `/npc path create <name> [maxIterations] [allowDiagonalMovement]`
+   - `/npc path create <name>` (opens GUI with base navigation options)
+   - `/npc path create <name> default` (creates with default preset)
+   - `/npc path create <name> natural` (creates with natural preset)
+   - `/npc path create <name> global` (creates with global preset)
+   - `/npc path create <name> gui` (opens GUI with base navigation options)
 
-    After creation you can visualize it:
+   You can also add specific navigation options after the preset or gui subcommand:
+
+   - `/npc path create <name> default --option value ...`
+   - `/npc path create <name> gui --option value ...`
+
+   After creation you can visualize it:
 
    - `/npc path visualize <name>`
 
@@ -34,7 +43,9 @@ Paths are shared and stored in:
 
 1. Start recording:
 
-- `/npc path record start`
+- `/npc path record start [snap-to-grid]`
+
+   The optional `snap-to-grid` parameter snaps recorded points to the nearest block center.
 
 2. Walk the route.
 

@@ -1,4 +1,6 @@
 <div align="center">
+<img src="https://cdn.modrinth.com/data/cached_images/6419cff7a376e328f140e75ed6956426650bfec2.png" alt="NPC Plugin Logo" width="600">
+<p></p>
 
 [![paper](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/paper_64h.png)](https://modrinth.com/plugin/npc-plugin?loader=paper#download)
 [![purpur](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/purpur_64h.png)](https://modrinth.com/plugin/npc-plugin?loader=purpur#download)
@@ -13,11 +15,11 @@
 <b>If you have any suggestions, would like a feature to be added, or encounter any issues, you can use the [issue page](https://github.com/Eisi05/NpcApi-Spigot/issues) or contact me on Discord @eisi05</b>
 </div>
 
-# NpcPlugin
+---
 
 Create, customize, and manage player-like NPCs with an in-game editor GUI, click actions, AI goals, and a built-in path system.
 
-> ⚠️ **Paper is currently in an alpha/beta build for 26.3, so the plugin may break in a later Paper build! This is why versions 3.4.x are tagged with `-SNAPSHOT`!**
+> ⚠️ **Folia support is currently in beta and may contain bugs!**
 
 > ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.x.x**.
 
@@ -122,7 +124,6 @@ The GUI lets you change things like:
 - Visibility / enabled state
 - Tab list visibility
 - Hide nametag
-- Combat
 - Pose
 - Skin parts
 - Glowing + color
@@ -320,7 +321,16 @@ Paths are shared and stored in:
     - `/npc path visualize points`
 
 4. Create the path:
-    - `/npc path create <name> [maxIterations] [allowDiagonalMovement]`
+    - `/npc path create <name>` (opens GUI with base navigation options)
+    - `/npc path create <name> default` (creates with default preset)
+    - `/npc path create <name> natural` (creates with natural preset)
+    - `/npc path create <name> global` (creates with global preset)
+    - `/npc path create <name> gui` (opens GUI with base navigation options)
+
+   You can also add specific navigation options after the preset or gui subcommand:
+
+    - `/npc path create <name> default --option value ...`
+    - `/npc path create <name> gui --option value ...`
 
 After creation you can visualize it:
 
@@ -329,7 +339,9 @@ After creation you can visualize it:
 ### Record a path by walking
 
 1. Start recording:
-    - `/npc path record start`
+    - `/npc path record start [snap-to-grid]`
+
+   The optional `snap-to-grid` parameter snaps recorded points to the nearest block center.
 
 2. Walk the route.
 
@@ -415,8 +427,6 @@ Use mathematical expressions in click actions, goal conditions, and variable cal
 - `$self.rightClick` / `$self.leftClick` - Click type (1 or 0)
 - `$self.sneaking`, `$self.flying`, `$self.op` - Player state
 - `$loop.index` - Loop iteration index
-- `$self.permission.<permission>` - Player permission check
-- `$npc.hp`, `$npc.max_hp` - NPC health
 
 ### Command Execution
 
@@ -511,9 +521,10 @@ Main subcommands:
 - `list [page]`
 - `visualize [name]`
 - `visualize points`
-- `record start|stop`
+- `record start [snap-to-grid]` (starts recording path points while walking)
+- `record stop` (stops recording)
 - `test <name> [speed]`
-- `edit <name>`
+- `edit <name>` (loads a saved path's waypoints for editing)
 
 ## Movement
 
@@ -651,38 +662,6 @@ Replace `<EventName>` with one of the events listed below.
 ---
 
 ### Available Events
-
----
-
-#### NpcDamageEvent
-
-Triggered when a player damages an NPC.
-
-**Note:** This event can be cancelled.
-
-**Available values:**
-
-- `event.getNpc()` → NPC
-- `event.getDamager()` → Player
-- `event.getDamage()` → double
-- `event.setDamage(double)` → void (allows modifying incoming damage)
-- `event.isCritical()` → boolean
-- `event.isMagic()` → boolean
-- `event.isCancelled()` → boolean
-
----
-
-#### NpcDeathEvent
-
-Triggered when an NPC dies.
-
-**Note:** This event can be cancelled (prevents the NPC from dying).
-
-**Available values:**
-
-- `event.getNpc()` → NPC
-- `event.getKiller()` → Player
-- `event.isCancelled()` → boolean
 
 ---
 

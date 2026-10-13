@@ -1,32 +1,89 @@
 NpcAPI supports:
 
-- Computing a `Path` via A* (`PathfindingUtils`)
+- Computing a `Path` via A* or Theta* (`PathfindingUtils`)
 - Moving an NPC along that `Path` (`NPC#walkTo(...)`)
+- Entity-specific navigation capabilities (`NavCapabilities`)
 
 ## Compute a path
 
+### Basic Usage
+
 ```java
 import de.eisi05.npc.api.pathfinding.Path;
-import de.eisi05.npc.api.pathfinding.PathfindingUtils;
+import de.eisi05.npc.api.pathfinding.util.PathfindingUtils;
 
 List<Location> waypoints = List.of(start, mid, end);
 
 Path path = PathfindingUtils.findPath(
-  waypoints,
-  50_000,     // maxIterations
-  true,       // allowDiagonalMovement
-  null        // progressListener (progress in percent)
+        waypoints,
+        50_000,     // maxIterations
+        true,       // allowDiagonalMovement
+        null        // progressListener (progress in percent)
 );
 ```
 
-Async:
+### Async Pathfinding
 
 ```java
 PathfindingUtils.findPathAsync(waypoints, 50_000, true, (progress) -> {
-  // progress updates
+  // progress updates (0.0 to 1.0)
 }).thenAccept(path -> {
   // use the path
 });
+```
+
+### Advanced Usage with Entity Capabilities
+
+```java
+import de.eisi05.npc.api.pathfinding.algorithm.AbstractPathfinder;
+import de.eisi05.npc.api.pathfinding.movement.NavCapabilities;
+
+// With custom pathfinder factory
+Path path = PathfindingUtils.findPath(
+    pathfinderFactory,           // AbstractPathfinder.PathfinderFactory
+    waypoints,
+    50_000,                      // maxIterations
+    true,                        // allowDiagonalMovement
+    1.8,                         // entityHeight
+    0.6,                         // entityWidth
+    NavCapabilities.of(EntityType.PLAYER),  // entity capabilities
+    (progress, iterations) -> {
+        // progress updates with iteration count
+    }
+);
+
+// With abortable search
+Path path = PathfindingUtils.findPath(
+    null,                        // use default pathfinder
+    waypoints,
+    50_000,
+    true,
+    1.8,
+    0.6,
+    null,                        // no capability restrictions
+    null,                        // no progress listener
+    () -> shouldCancel           // BooleanSupplier - polled during search
+);
+```
+
+### Error Handling
+
+```java
+try {
+    Path path = PathfindingUtils.findPath(waypoints, 50_000, true, null);
+} catch (PathfindingUtils.PathfindingException e) {
+    PathingResult reason = e.getReason();
+    int iterations = e.getIterations();
+
+    switch (reason) {
+        case NO_PATH -> Bukkit.broadcastMessage("No route exists");
+        case ITERATIONS_EXCEEDED -> Bukkit.broadcastMessage("Path too complex: " + iterations + " iterations");
+        case INVALID_START -> Bukkit.broadcastMessage("Start location invalid");
+        case INVALID_END -> Bukkit.broadcastMessage("End location invalid");
+        case DIFFERENT_WORLDS -> Bukkit.broadcastMessage("Waypoints in different worlds");
+        case CANCELLED -> Bukkit.broadcastMessage("Search was cancelled");
+    }
+}
 ```
 
 ## Walk the NPC
@@ -50,6 +107,89 @@ Notes:
 - Calling `walkTo(...)` cancels any current walking task.
 - Walking is tracked per viewer. Use `npc.isWalking(viewer)`.
 - Stop walking via `npc.cancelWalking(viewer)`.
+
+## Navigation Capabilities
+
+`NavCapabilities` defines what an entity can physically do while moving (climb ladders, swim, jump height, doors, etc.). The system includes built-in capabilities for all vanilla entity types.
+
+### Get Capabilities
+
+```java
+import de.eisi05.npc.api.pathfinding.movement.NavCapabilities;
+import org.bukkit.entity.EntityType;
+
+// Get capabilities for an entity type
+NavCapabilities caps = NavCapabilities.of(EntityType.PLAYER);
+NavCapabilities cowCaps = NavCapabilities.of(EntityType.COW);
+
+// Unknown types return DEFAULT (permissive)
+NavCapabilities unknown = NavCapabilities.of(null); // = DEFAULT
+```
+
+### Check Capabilities
+
+```java
+NavCapabilities caps = NavCapabilities.of(EntityType.SPIDER);
+
+boolean canClimb = caps.canClimb();           // Can use ladders/vines
+boolean canClimbWalls = caps.canClimbWalls(); // Can climb any wall (spider)
+boolean canSwim = caps.canSwim();             // Can swim in water
+boolean canGapJump = caps.canGapJump();       // Can jump over gaps
+boolean canOpenDoors = caps.canOpenDoors();   // Can open doors
+boolean avoidWater = caps.avoidWater();       // Avoids water (enderman)
+double maxJumpHeight = caps.maxJumpHeight();  // Jump apex in blocks
+double maxFallDistance = caps.maxFallDistance(); // Max safe drop
+MovementMode mode = caps.movement();           // GROUND, AQUATIC, or FLYING
+```
+
+### Register Custom Capabilities
+
+```java
+// Override capabilities for an entity type
+NavCapabilities custom = NavCapabilities.DEFAULT
+    .maxJumpHeight(3.0)           // Super jumper
+    .canClimbWalls(true)          // Wall climber
+    .movement(MovementMode.FLYING); // Flyer
+
+NavCapabilities.register(EntityType.VILLAGER, custom);
+
+// Register by string name (for version-specific entities)
+NavCapabilities.register("HAPPY_GHAST", custom);
+
+// Remove registration (reverts to DEFAULT)
+NavCapabilities.unregister(EntityType.VILLAGER);
+
+// Reset all to built-in defaults
+NavCapabilities.resetToDefaults();
+```
+
+### Create Modified Capabilities
+
+```java
+// Start from existing capabilities and modify
+NavCapabilities base = NavCapabilities.of(EntityType.PLAYER);
+
+NavCapabilities modified = base
+    .maxJumpHeight(2.5)           // Higher jump
+    .canClimbWalls(true)          // Add wall climbing
+    .swimSpeedFactor(1.5)         // Faster swimming
+    .flySpeedFactor(2.0);         // Faster flying
+```
+
+### Built-in Entity Behavior
+
+The system includes pre-configured capabilities for vanilla entities:
+
+- **Humanoids** (zombies, skeletons, villagers): Can climb, swim with pose, open doors
+- **Players**: Can crouch to fit through low gaps
+- **Livestock** (cows, pigs, sheep): No ladders, no doors
+- **Horses/Goats**: Strong jumpers (2.0 blocks)
+- **Golems**: Cannot swim, cannot open doors
+- **Snow Golems/Endermen**: Avoid water
+- **Spiders**: Can climb any wall
+- **Aquatic** (fish, dolphins, guardians): Swimming only, no ladders/jumps/doors
+- **Semi-aquatic** (axolotl, turtle): Walk but swim well
+- **Fliers** (bats, bees, parrots, ghasts): Free 3D movement, no ground movement
 
 ## Movement Recording & Replay
 
