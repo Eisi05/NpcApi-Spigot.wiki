@@ -30,9 +30,9 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 ## Supported Versions
 
-> **Spigot**: *1.20.6 - 26.2*
+> **Spigot**: *1.20.6 - 26.3*
 >
-> **Paper**: *1.21 - 26.2*
+> **Paper**: *1.21 - 26.3*
 
 ## Overview
 
