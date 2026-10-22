@@ -32,38 +32,57 @@ PathfindingUtils.findPathAsync(waypoints, 50_000, true, (progress) -> {
 });
 ```
 
-### Advanced Usage with Entity Capabilities
+### Advanced Usage with Builder API
+
+For complex configurations, use the Builder API:
 
 ```java
 import de.eisi05.npc.api.pathfinding.algorithm.AbstractPathfinder;
 import de.eisi05.npc.api.pathfinding.movement.NavCapabilities;
 
-// With custom pathfinder factory
+// With custom pathfinder factory and entity capabilities
 Path path = PathfindingUtils.findPath(
-    pathfinderFactory,           // AbstractPathfinder.PathfinderFactory
-    waypoints,
-    50_000,                      // maxIterations
-    true,                        // allowDiagonalMovement
-    1.8,                         // entityHeight
-    0.6,                         // entityWidth
-    NavCapabilities.of(EntityType.PLAYER),  // entity capabilities
-    (progress, iterations) -> {
-        // progress updates with iteration count
-    }
+    PathfindingUtils.builder(waypoints)
+        .factory(pathfinderFactory)
+        .maxIterations(50_000)
+        .allowDiagonalMovement(true)
+        .entityHeight(1.8)
+        .entityWidth(0.6)
+        .capabilities(NavCapabilities.of(EntityType.PLAYER))
+        .progressListener((progress, iterations) -> {
+            // progress updates with iteration count
+        })
 );
 
 // With abortable search
 Path path = PathfindingUtils.findPath(
-    null,                        // use default pathfinder
-    waypoints,
-    50_000,
-    true,
-    1.8,
-    0.6,
-    null,                        // no capability restrictions
-    null,                        // no progress listener
-    () -> shouldCancel           // BooleanSupplier - polled during search
+    PathfindingUtils.builder(waypoints)
+        .maxIterations(50_000)
+        .allowDiagonalMovement(true)
+        .cancelled(() -> shouldCancel)  // BooleanSupplier - polled during search
 );
+
+// Async with builder
+PathfindingUtils.findPathAsync(
+    PathfindingUtils.builder(waypoints)
+        .maxIterations(50_000)
+        .allowDiagonalMovement(true)
+        .capabilities(NavCapabilities.of(EntityType.PLAYER))
+        .progressListener((progress, iterations) -> {
+            // progress updates
+        })
+).thenAccept(path -> {
+    // use the path
+});
+
+// Or use builder's buildAsync() directly
+PathfindingUtils.builder(waypoints)
+    .maxIterations(50_000)
+    .allowDiagonalMovement(true)
+    .buildAsync()
+    .thenAccept(path -> {
+        // use the path
+    });
 ```
 
 ### Error Handling
