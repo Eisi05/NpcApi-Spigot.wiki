@@ -175,7 +175,7 @@ Example:
 
 - `warp spawn`
 - `server hub`
-- `msg {player} Welcome!`
+- `tellraw @s "Welcome!"`
 
 #### `Server` (BungeeCord)
 

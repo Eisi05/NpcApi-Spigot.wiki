@@ -65,14 +65,17 @@ Runs a command as the clicking player.
 
 - `{player}` / `%player%` / `<player>`
 - `{player_name}` / `%player_name%` / `<player_name>`
+- `%npc_name%` - The name of the NPC
+- `%killer_name` - The killer of the NPC (only for the death actions, see Combat option)
 
 If command-checking is enabled, the editor validates syntax before saving.
 
 Examples:
 
 ```text
-msg {player} Hello!
-msg {player} You have $coins coins
+tellraw @s {"text":"Hello!"}
+tellraw @s {"text":"You have $coins coins"}
+npc message @s "&aHello from &r%npc_name%&a!"
 ```
 
 ---
@@ -215,7 +218,7 @@ $local.clicks + 1
 Then you can use it in commands:
 
 ```text
-msg {player} Clicks: $local.clicks
+/tellraw @s {"text":"Clicks: $local.clicks"}
 ```
 
 ---
@@ -240,7 +243,7 @@ $self.sneaking == 1
 Sub-chain example:
 
 ```text
-Command: msg {player} You are sneaking!
+Command: /tellraw @s {"text":"You are sneaking!"}
 ```
 
 ### Example: require at least 100 global coins
@@ -254,7 +257,7 @@ $global.coins >= 100
 Sub-chain example:
 
 ```text
-Command: msg {player} You have enough coins.
+Command: /tellraw @s {"text":"You have enough coins."}
 ```
 
 ---
@@ -292,7 +295,7 @@ Examples:
 Sub-chain example (index is available as `$loop.index`):
 
 ```text
-Command: msg {player} Loop index: $loop.index
+Command: /tellraw @s {"text":"Loop index: $loop.index"}
 ```
 
 ---
