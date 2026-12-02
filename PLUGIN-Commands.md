@@ -77,6 +77,8 @@ Main subcommands:
 - `create <name> gui` (opens GUI with base navigation options)
 - `create <name> <preset|gui> --option value ...` (add specific navigation options)
 - `delete <name>`
+- `cancel [name]` (cancels path creation)
+- `continue <name> <iterations>` (continues path creation)
 - `list [page]`
 - `visualize [name]`
 - `visualize points`

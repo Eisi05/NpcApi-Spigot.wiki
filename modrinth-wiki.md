@@ -175,7 +175,7 @@ Example:
 
 - `warp spawn`
 - `server hub`
-- `tellraw @s "Welcome!"`
+- `msg {player} Welcome!`
 
 #### `Server` (BungeeCord)
 
@@ -518,6 +518,8 @@ Main subcommands:
 - `point clear`
 - `create [name] [pathfinder] [maxIterations] [allowDiagonalMovement]`
 - `delete <name>`
+- `cancel [name]` (cancels path creation)
+- `continue <name> <iterations>` (continues path creation)
 - `list [page]`
 - `visualize [name]`
 - `visualize points`

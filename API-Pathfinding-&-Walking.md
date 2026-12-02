@@ -105,6 +105,38 @@ try {
 }
 ```
 
+### Resuming a search that hit the iteration limit
+
+When a search stops with `ITERATIONS_EXCEEDED`, the exception carries a `PathSnapshot` with the full paused state (explored nodes, open heap, goal, waypoints and parameters). Store it and continue later instead of restarting - all explored nodes are kept, nothing is recalculated:
+
+```java
+import de.eisi05.npc.api.pathfinding.PathSnapshot;
+import de.eisi05.npc.api.pathfinding.PathingResult;
+import de.eisi05.npc.api.pathfinding.util.PathfindingUtils;
+
+PathSnapshot stored = null;
+
+try {
+    Path path = PathfindingUtils.findPath(waypoints, 50_000, true, null);
+} catch (PathfindingUtils.PathfindingException e) {
+    if (e.getReason() == PathingResult.ITERATIONS_EXCEEDED && e.getSnapshot() != null) {
+        stored = e.getSnapshot(); // keep it, continue whenever you want
+    }
+}
+
+// later - synchronously:
+Path path = PathfindingUtils.continuePath(stored, 50_000, null);
+
+// or asynchronously (cancellable like findPathAsync):
+PathfindingUtils.continuePathAsync(stored, 50_000, null)
+    .thenAccept(path -> { /* use the path */ });
+```
+
+- `additionalIterations` is the extra budget for the paused segment; remaining waypoint segments use the snapshot's stored parameters.
+- If the continuation exceeds the limit again, the new exception carries an updated `PathSnapshot` - chain `continuePath` calls until it succeeds or fails for another reason.
+- The snapshot also works with the lower-level API: `AbstractPathfinder#getLastSnapshot()` / `#continueSearch(...)` resume a single segment search directly.
+
+
 ## Walk the NPC
 
 ```java
