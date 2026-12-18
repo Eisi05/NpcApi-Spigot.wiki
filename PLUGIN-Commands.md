@@ -35,6 +35,21 @@
 - `/npc languages restore [language]`(restores default language files from resources, overwrites all 'official' language files)
 - `/npc permission <player> <permission>` (Checks if a player has a specific permission)
 
+## Migration
+
+- `/npc migrate` (shows supported sources, usage, and options)
+- `/npc migrate <source|all> [options]` (migrates NPCs from Citizens, Denizen, FancyNpcs, ZNPCsPlus, or all installed sources)
+- `/npc migrate report [filter] [page]` (shows the last migration report again)
+
+Options:
+
+- `--dry-run` / `-d` (only show what would be migrated)
+- `--delete-source` (remove each migrated NPC from the old plugin; cannot be undone)
+- `--force` / `-f` (migrate NPCs again that were already migrated)
+- `--look-distance=<blocks>` (fallback look-at-player distance, 1-128 blocks)
+
+See [Migration](PLUGIN-Migration) for the full guide.
+
 ## Config
 
 - `/npc config reload`
@@ -79,6 +94,7 @@ Main subcommands:
 - `delete <name>`
 - `cancel [name]` (cancels path creation)
 - `continue <name> <iterations>` (continues path creation)
+- `rename <from> <to>` (renames a saved path; fails if the target name already exists)
 - `list [page]`
 - `visualize [name]`
 - `visualize points`

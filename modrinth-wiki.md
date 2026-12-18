@@ -19,6 +19,8 @@
 
 Create, customize, and manage player-like NPCs with an in-game editor GUI, click actions, AI goals, and a built-in path system.
 
+**BETA (3.7.1+)**: You can now migrate NPCs from other plugins, including **Citizens**, **Denizen**, **FancyNpcs**, and **ZNPCsPlus**.
+
 > ⚠️ **Folia support is currently in beta and may contain bugs!**
 
 > ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.x.x**.
@@ -30,9 +32,9 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 ## Supported Versions
 
-> **Spigot**: *1.20.6 - 26.3*
+> **Spigot**: *1.20.6 - 26.4.1*
 >
-> **Paper/Purpur/Folia**: *1.21 – 26.3* *(1.20.6: less frequent updates)*
+> **Paper/Purpur/Folia**: *1.21 – 26.4.1* *(1.20.6: less frequent updates)*
 
 ## Overview
 
@@ -357,11 +359,43 @@ After creation you can visualize it:
 
 This loads the saved path’s waypoints into the point list so you can remove/add points and re-create it.
 
-### List / delete / test paths
+### Rename / list / delete / test paths
 
+- `/npc path rename <from> <to>` (renames a saved path)
 - `/npc path list [page]`
 - `/npc path delete <name>`
 - `/npc path test <name> [speed]`
+
+</details>
+
+<details>
+<summary><strong>Migrating from other NPC plugins</strong></summary>
+
+## Migrating NPCs
+
+NpcPlugin can import NPCs from **Citizens**, **Denizen**, **FancyNpcs**, and **ZNPCsPlus**.
+
+1. Back up your server and keep the old NPC plugin installed/enabled.
+2. In game, run `/npc migrate` as an admin/op to see the supported sources and options.
+3. Test first with a dry run:
+   - `/npc migrate all --dry-run`
+4. Run the migration:
+   - `/npc migrate all`
+   - or `/npc migrate Citizens` / `Denizen` / `FancyNpcs` / `ZNPCsPlus` for one source
+5. Check the report with `/npc migrate report problems` and test the NPCs in game.
+
+Useful options:
+
+- `--dry-run` / `-d`: show what would be migrated without changing anything
+- `--delete-source`: remove migrated NPCs from the old plugin (**cannot be undone**)
+- `--force` / `-f`: migrate again even if the NPC was already migrated
+- `--look-distance=<blocks>`: fallback look-at-player distance (`1`-`128`, default `8`)
+
+Migration is in **beta**; some plugin-specific features may not convert. The report lists skipped, failed, and partially migrated NPCs.
+If a feature you need is not migrated, please [open an issue](https://github.com/Eisi05/NpcApi-Spigot/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=)
+or reach out via Discord @eisi05.
+
+For the full guide, see the [Migration documentation](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Migration).
 
 </details>
 
@@ -480,6 +514,22 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 - `/npc animation <animation> [targets]` (plays an animation on the specified targets)
 - `/npc languages reload` (reloads all language files from disk)
 - `/npc languages restore [language]`(restores default language files from resources, overwrites all 'official' language files)
+- `/npc permission <player> <permission>` (Checks if a player has a specific permission)
+
+### Migration
+
+- `/npc migrate` (shows supported sources, usage, and options)
+- `/npc migrate <source|all> [options]` (migrates NPCs from Citizens, Denizen, FancyNpcs, ZNPCsPlus, or all installed sources)
+- `/npc migrate report [filter] [page]` (shows the last migration report again)
+
+Options:
+
+- `--dry-run` / `-d` (only show what would be migrated)
+- `--delete-source` (remove each migrated NPC from the old plugin; cannot be undone)
+- `--force` / `-f` (migrate NPCs again that were already migrated)
+- `--look-distance=<blocks>` (fallback look-at-player distance, 1-128 blocks)
+
+See the [Migration guide](https://github.com/Eisi05/NpcApi-Spigot/wiki/PLUGIN-Migration) for details.
 
 ### Config
 
@@ -520,6 +570,7 @@ Main subcommands:
 - `delete <name>`
 - `cancel [name]` (cancels path creation)
 - `continue <name> <iterations>` (continues path creation)
+- `rename <from> <to>` (renames a saved path)
 - `list [page]`
 - `visualize [name]`
 - `visualize points`

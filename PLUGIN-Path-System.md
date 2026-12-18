@@ -63,6 +63,12 @@ Paths are shared and stored in:
 
 This loads the saved path’s waypoints into the point list so you can remove/add points and re-create it.
 
+## Rename a path
+
+- `/npc path rename <from> <to>`
+
+This renames a saved path. The command fails if `<from>` does not exist or `<to>` is already used by another path.
+
 ## List / delete / test paths
 
 - `/npc path list [page]`
